@@ -113,5 +113,19 @@ document.getElementById('contactForm').addEventListener('submit',e=>{
 });
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = 'https://fkwfnkupldimsizagamq.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_zacaQ9-YbrcaAZFEruz8hQ_wUVj1UVE';
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("ImmoPlus RDC connecté à Supabase !");
+</script>
 </body>
 </html>
