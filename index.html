@@ -101,10 +101,57 @@ function openPublish(){dialog.showModal();}
 document.getElementById('publishTop').addEventListener('click',openPublish);
 document.getElementById('publishMain').addEventListener('click',openPublish);
 document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
-document.getElementById('publishForm').addEventListener('submit',e=>{
- e.preventDefault();
- userListings.unshift({title:document.getElementById('pTitle').value.trim(),type:document.getElementById('pType').value,deal:document.getElementById('pDeal').value,city:document.getElementById('pCity').value.trim(),price:document.getElementById('pPrice').value.trim(),phone:document.getElementById('pPhone').value.trim(),description:document.getElementById('pDescription').value.trim(),image:"",demo:false});
- document.getElementById('publishForm').reset();dialog.close();document.getElementById('filterType').value='';document.getElementById('filterDeal').value='';document.getElementById('filterCity').value='';render();document.getElementById('annonces').scrollIntoView({behavior:'smooth'});
+document.getElementById('publishForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const annonce = {
+        titre: document.getElementById('pTitle').value.trim(),
+        type_bien: document.getElementById('pType').value,
+        transaction: document.getElementById('pDeal').value,
+        ville: document.getElementById('pCity').value.trim(),
+        prix: document.getElementById('pPrice').value.trim(),
+        telephone: document.getElementById('pPhone').value.trim(),
+        description: document.getElementById('pDescription').value.trim(),
+        statut: 'en_attente'
+    };
+
+    const { data, error } = await supabaseClient
+        .from('annonces')
+        .insert([annonce])
+        .select();
+
+    if (error) {
+        console.error('Erreur Supabase :', error);
+        alert('Erreur lors de la publication : ' + error.message);
+        return;
+    }
+
+    userListings.unshift({
+        title: annonce.titre,
+        type: annonce.type_bien,
+        deal: annonce.transaction,
+        city: annonce.ville,
+        price: annonce.prix,
+        phone: annonce.telephone,
+        description: annonce.description,
+        image: "",
+        demo: false
+    });
+
+    document.getElementById('publishForm').reset();
+    dialog.close();
+
+    document.getElementById('filterType').value = '';
+    document.getElementById('filterDeal').value = '';
+    document.getElementById('filterCity').value = '';
+
+    render();
+
+    document.getElementById('annonces').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+    alert('Votre annonce a été envoyée pour validation !');
 });
 document.getElementById('contactForm').addEventListener('submit',e=>{
  e.preventDefault();
