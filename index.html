@@ -109,7 +109,7 @@ document.getElementById('publishForm').addEventListener('submit', async e => {
         type_bien: document.getElementById('pType').value,
         transaction: document.getElementById('pDeal').value,
         ville: document.getElementById('pCity').value.trim(),
-        prix: document.getElementById('pPrice').value.trim(),
+       prix: Number(document.getElementById('pPrice').value.replace(/[^0-9.]/g, '')),
         telephone: document.getElementById('pPhone').value.trim(),
         description: document.getElementById('pDescription').value.trim(),
         statut: 'en_attente'
