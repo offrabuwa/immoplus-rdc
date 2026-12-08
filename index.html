@@ -115,10 +115,9 @@ document.getElementById('publishForm').addEventListener('submit', async e => {
         statut: 'en_attente'
     };
 
-    const { data, error } = await supabaseClient
-        .from('annonces')
-        .insert([annonce])
-        .select();
+    const { error } = await supabaseClient
+    .from('annonces')
+    .insert([annonce]);
 
     if (error) {
         console.error('Erreur Supabase :', error);
