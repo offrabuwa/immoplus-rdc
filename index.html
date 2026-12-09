@@ -70,11 +70,7 @@ dialog{border:0;border-radius:14px;padding:0;max-width:560px;width:calc(100% - 2
 <button class="btn gold" style="width:100%;margin-top:16px" type="submit">Enregistrer l’annonce</button>
 </form></div></dialog>
 <script>
-const demoListings = [
- {title:"Maison familiale moderne",type:"Maison",deal:"Vente",city:"Lubumbashi",price:"Prix sur demande",description:"Exemple de présentation — 4 chambres, jardin.",phone:"",image:"https://images.unsplash.com/photo-1600596324200-2c3a3c3f9f4b?auto=format&fit=crop&w=900&q=80",demo:true},
- {title:"Appartement lumineux",type:"Appartement",deal:"Location",city:"Kinshasa",price:"Loyer sur demande",description:"Exemple de présentation — appartement à visiter.",phone:"",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",demo:true},
- {title:"Terrain à bâtir",type:"Terrain",deal:"Vente",city:"Kolwezi",price:"Prix sur demande",description:"Exemple de présentation — documents à vérifier.",phone:"",image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",demo:true}
-];
+const demoListings = [];
 let userListings = [];
 const listingRoot=document.getElementById('listings');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
