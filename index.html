@@ -125,17 +125,6 @@ document.getElementById('publishForm').addEventListener('submit', async e => {
         return;
     }
 
-    userListings.unshift({
-        title: annonce.titre,
-        type: annonce.type_bien,
-        deal: annonce.transaction,
-        city: annonce.ville,
-        price: annonce.prix,
-        phone: annonce.telephone,
-        description: annonce.description,
-        image: "",
-        demo: false
-    });
 
     document.getElementById('publishForm').reset();
     dialog.close();
