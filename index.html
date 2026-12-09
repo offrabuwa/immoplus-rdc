@@ -157,6 +157,34 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("ImmoPlus RDC connecté à Supabase !");
+ async function loadApprovedListings() {
+    const { data, error } = await supabaseClient
+        .from('annonces')
+        .select('*')
+        .eq('statut', 'approuvee')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        console.error('Erreur de chargement :', error);
+        return;
+    }
+
+    userListings = (data || []).map(annonce => ({
+        title: annonce.titre,
+        type: annonce.type_bien,
+        deal: annonce.transaction,
+        city: annonce.ville,
+        price: Number(annonce.prix).toLocaleString('fr-FR') + ' $',
+        phone: annonce.telephone,
+        description: annonce.description || '',
+        image: '',
+        demo: false
+    }));
+
+    render();
+}
+
+loadApprovedListings();
 </script>
 </body>
 </html>
