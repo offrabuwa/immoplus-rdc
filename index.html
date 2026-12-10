@@ -67,6 +67,8 @@ dialog{border:0;border-radius:14px;padding:0;max-width:560px;width:calc(100% - 2
 <div class="formgrid"><div><label for="pDeal">Opération</label><select id="pDeal"><option>Vente</option><option>Location</option></select></div><div><label for="pCity">Ville</label><input id="pCity" required placeholder="Ex. Kolwezi"></div></div>
 <div class="formgrid"><div><label for="pPrice">Prix / loyer</label><input id="pPrice" required placeholder="Ex. 500 $ / mois"></div><div><label for="pPhone">Téléphone annonceur</label><input id="pPhone" required placeholder="+243 ..."></div></div>
 <label for="pDescription">Description</label><textarea id="pDescription" required placeholder="Chambres, superficie, quartier, documents..."></textarea>
+ <label for="pPhotos">Photos du bien immobilier</label>
+<input type="file" id="pPhotos" accept="image/*" multiple>
 <button class="btn gold" style="width:100%;margin-top:16px" type="submit">Enregistrer l’annonce</button>
 </form></div></dialog>
 <script>
@@ -99,7 +101,29 @@ document.getElementById('publishMain').addEventListener('click',openPublish);
 document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
 document.getElementById('publishForm').addEventListener('submit', async e => {
     e.preventDefault();
+const files = document.getElementById('pPhotos').files;
+const photoUrls = [];
 
+for (const file of files) {
+    const fileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+    const { error: uploadError } = await supabaseClient
+        .storage
+        .from('immoplus-media')
+        .upload(fileName, file);
+
+    if (uploadError) {
+        alert('Erreur photo : ' + uploadError.message);
+        return;
+    }
+
+    const { data } = supabaseClient
+        .storage
+        .from('immoplus-media')
+        .getPublicUrl(fileName);
+
+    photoUrls.push(data.publicUrl);
+}
     const annonce = {
         titre: document.getElementById('pTitle').value.trim(),
         type_bien: document.getElementById('pType').value,
@@ -108,6 +132,7 @@ document.getElementById('publishForm').addEventListener('submit', async e => {
        prix: Number(document.getElementById('pPrice').value.replace(/[^0-9.]/g, '')),
         telephone: document.getElementById('pPhone').value.trim(),
         description: document.getElementById('pDescription').value.trim(),
+     photos: photoUrls,
         statut: 'en_attente'
     };
 
@@ -177,7 +202,7 @@ console.log("ImmoPlus RDC connecté à Supabase !");
         price: Number(annonce.prix).toLocaleString('fr-FR') + ' $',
         phone: annonce.telephone,
         description: annonce.description || '',
-        image: '',
+        image: (annonce.photos && annonce.photos.length > 0) ? annonce.photos[0] : '',
         demo: false
     }));
 
